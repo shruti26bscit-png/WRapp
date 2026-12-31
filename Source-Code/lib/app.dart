@@ -23,6 +23,7 @@ class _WaveguardAppState extends State<WaveguardApp> {
       DashboardScreen(
         onViewSigns: () => setState(() => _selectedIndex = 1),
         onOpenChecklist: () => setState(() => _selectedIndex = 2),
+        onOpenGuide: () => setState(() => _selectedIndex = 3),
       ),
       const WarningSignsScreen(),
       const ChecklistScreen(),
