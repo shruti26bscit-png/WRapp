@@ -61,7 +61,6 @@ abstract final class AppLanguages {
     AppLanguage(code: 'si', name: 'Sinhala', nativeName: 'සිංහල'),
     AppLanguage(code: 'my', name: 'Burmese', nativeName: 'မြန်မာ'),
     AppLanguage(code: 'km', name: 'Khmer', nativeName: 'ខ្មែរ'),
-    AppLanguage(code: 'he', name: 'Hebrew', nativeName: 'עברית', isRtl: true),
   ];
 
   static AppLanguage byCode(String code) =>

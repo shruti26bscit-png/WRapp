@@ -8,6 +8,7 @@ import 'screens/guide_screen.dart';
 import 'screens/splash_screen.dart';
 import 'screens/warning_signs_screen.dart';
 import 'theme/app_theme.dart';
+import 'widgets/responsive_container.dart';
 
 class WaveguardApp extends StatefulWidget {
   const WaveguardApp({super.key});
@@ -46,7 +47,9 @@ class _WaveguardAppState extends State<WaveguardApp> {
       key: const ValueKey('main_shell'),
       textDirection: language.isRtl ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
-        body: IndexedStack(index: _selectedIndex, children: destinations),
+        body: ResponsiveContainer(
+          child: IndexedStack(index: _selectedIndex, children: destinations),
+        ),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _selectedIndex,
           onDestinationSelected: (index) => setState(() => _selectedIndex = index),
