@@ -34,7 +34,13 @@ void main() {
     await tester.tap(find.text('Map'));
     await tester.pumpAndSettle();
     expect(find.text('Evacuation Map'), findsOneWidget);
-    await tester.tap(find.text('Highland Community Hall'));
+    final highlandFinder = find.text('Highland Community Hall');
+    await tester.scrollUntilVisible(
+      highlandFinder,
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(highlandFinder);
     await tester.pumpAndSettle();
     expect(find.text('Highland Community Hall'), findsWidgets);
 
@@ -42,8 +48,20 @@ void main() {
     await tester.tap(find.text('Checklist').last);
     await tester.pumpAndSettle();
     expect(find.text('Preparedness Checklist'), findsOneWidget);
-    await tester.tap(find.byType(Checkbox).first);
+    final listScrollable = find.byType(Scrollable).first;
+    final waterItem = find.text('Drinking water (3-day supply)');
+    await tester.scrollUntilVisible(
+      waterItem,
+      250,
+      scrollable: listScrollable,
+    );
+    await tester.tap(waterItem);
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('1 of 12 essentials ready'),
+      -250,
+      scrollable: listScrollable,
+    );
     expect(find.text('1 of 12 essentials ready'), findsOneWidget);
 
     // Navigate to Guide tab, toggle Voice Assistant, open Quiz and back

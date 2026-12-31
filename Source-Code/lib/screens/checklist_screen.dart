@@ -6,12 +6,11 @@ class _ChecklistItem {
   _ChecklistItem({
     required this.category,
     required this.label,
-    this.checked = false,
   });
 
   final String category;
   final String label;
-  bool checked;
+  bool checked = false;
 }
 
 class ChecklistScreen extends StatefulWidget {
