@@ -125,6 +125,26 @@ class SafetyGuideScreen extends StatelessWidget {
           ],
           const SizedBox(height: 12),
           Text(
+            'Evacuation Guidance',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 12),
+          const _GuideSection(
+            title: 'Evacuation Routes & Shelter',
+            subtitle: 'Move quickly and smartly toward safety.',
+            icon: Icons.directions_run_rounded,
+            accent: AppTheme.oceanBlue,
+            steps: [
+              'Move immediately to high ground (at least 30m / 100 ft elevation) or 2 miles (3 km) inland.',
+              'Go on foot whenever possible—coastal roads can quickly jam with traffic or debris.',
+              'Avoid beaches, bays, harbors, bridges, and rivers leading into the ocean.',
+              'If flat terrain prevents reaching high ground, use vertical evacuation: climb to the 3rd floor or higher of a sturdy concrete building.',
+              'Take only your emergency go-bag and keep moving without stopping to collect belongings.',
+              'Help children, older adults, and people with mobility needs evacuate safely.',
+            ],
+          ),
+          const SizedBox(height: 22),
+          Text(
             'Action Plan',
             style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
