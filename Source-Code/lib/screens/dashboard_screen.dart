@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
@@ -375,17 +376,27 @@ class DashboardScreen extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Text(
+                    'Tap any number to copy it quickly.',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
                   _ContactRow(
                     icon: Icons.emergency_rounded,
                     label: 'National Emergency',
+                    subtitle: 'All-in-one emergency response',
                     number: '112',
                     color: scheme.error,
                   ),
                   const Divider(height: 20),
                   const _ContactRow(
                     icon: Icons.support_agent_rounded,
-                    label: 'Disaster Helpline',
+                    label: 'Disaster Management (NDMA)',
+                    subtitle: 'Tsunami & disaster helpline',
                     number: '1078',
                     color: AppTheme.oceanBlue,
                   ),
@@ -393,7 +404,40 @@ class DashboardScreen extends StatelessWidget {
                   const _ContactRow(
                     icon: Icons.sailing_rounded,
                     label: 'Coast Guard',
+                    subtitle: 'Coastal search & rescue',
                     number: '1554',
+                    color: AppTheme.turquoise,
+                  ),
+                  const Divider(height: 20),
+                  const _ContactRow(
+                    icon: Icons.local_hospital_rounded,
+                    label: 'Ambulance / Medical',
+                    subtitle: 'Emergency medical services',
+                    number: '108',
+                    color: AppTheme.oceanBlue,
+                  ),
+                  const Divider(height: 20),
+                  const _ContactRow(
+                    icon: Icons.local_police_rounded,
+                    label: 'Police',
+                    subtitle: 'Immediate law enforcement aid',
+                    number: '100',
+                    color: AppTheme.navyBlue,
+                  ),
+                  const Divider(height: 20),
+                  const _ContactRow(
+                    icon: Icons.local_fire_department_rounded,
+                    label: 'Fire & Rescue',
+                    subtitle: 'Trapped persons & hazards',
+                    number: '101',
+                    color: Color(0xFFEF6C00),
+                  ),
+                  const Divider(height: 20),
+                  const _ContactRow(
+                    icon: Icons.phone_in_talk_rounded,
+                    label: 'State Disaster Helpline',
+                    subtitle: 'Local shelter & evacuation info',
+                    number: '1070',
                     color: AppTheme.turquoise,
                   ),
                 ],
@@ -517,12 +561,14 @@ class _ContactRow extends StatelessWidget {
   const _ContactRow({
     required this.icon,
     required this.label,
+    required this.subtitle,
     required this.number,
     required this.color,
   });
 
   final IconData icon;
   final String label;
+  final String subtitle;
   final String number;
   final Color color;
 
@@ -530,35 +576,63 @@ class _ContactRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Row(
-      children: [
-        CircleAvatar(
-          radius: 18,
-          backgroundColor: color.withValues(alpha: 0.14),
-          child: Icon(icon, color: color, size: 18),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Text(
-            label,
-            style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+    return InkWell(
+      borderRadius: BorderRadius.circular(12),
+      onTap: () {
+        Clipboard.setData(ClipboardData(text: number));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Copied $label number: $number'),
+            duration: const Duration(seconds: 2),
           ),
-        ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          decoration: BoxDecoration(
-            color: color.withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Text(
-            number,
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.bold,
-              color: color,
+        );
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(
+          children: [
+            CircleAvatar(
+              radius: 18,
+              backgroundColor: color.withValues(alpha: 0.14),
+              child: Icon(icon, color: color, size: 18),
             ),
-          ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    label,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  Text(
+                    subtitle,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                number,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: color,
+                ),
+              ),
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }
