@@ -1,9 +1,34 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../services/voice_assistant_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/voice_assistant_bar.dart';
 
-class SafetyGuideScreen extends StatelessWidget {
+class SafetyGuideScreen extends StatefulWidget {
   const SafetyGuideScreen({super.key});
+
+  @override
+  State<SafetyGuideScreen> createState() => _SafetyGuideScreenState();
+}
+
+class _SafetyGuideScreenState extends State<SafetyGuideScreen> {
+  final VoiceAssistantService _voiceService = VoiceAssistantService();
+
+  static const _voiceScript = <String>[
+    'Golden Rule: If you feel a strong or long earthquake near the coast, move to high ground immediately.',
+    'Before a tsunami, identify two evacuation routes and prepare a three-day emergency go-bag.',
+    'During a tsunami, drop, cover, and hold on during shaking, then evacuate on foot to high ground.',
+    'Aim for at least 30 meters above sea level or 2 miles inland.',
+    'If flat terrain prevents reaching high ground, climb to the third floor or higher of a reinforced concrete building.',
+    'After a tsunami, stay on high ground until authorities announce an official all-clear.',
+    'Avoid floodwater, debris, downed power lines, and damaged buildings.',
+  ];
+
+  @override
+  void dispose() {
+    _voiceService.dispose();
+    super.dispose();
+  }
 
   static const _causes = <({IconData icon, String title, String detail, Color accent})>[
     (
@@ -53,6 +78,12 @@ class SafetyGuideScreen extends StatelessWidget {
           Text(
             'Understand tsunamis, their causes, and how to stay safe.',
             style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+          const SizedBox(height: 16),
+          VoiceAssistantBar(
+            service: _voiceService,
+            script: _voiceScript,
+            title: 'Voice Safety Assistant',
           ),
           const SizedBox(height: 16),
           Container(
