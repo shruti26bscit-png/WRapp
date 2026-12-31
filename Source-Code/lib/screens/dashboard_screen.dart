@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/app_language.dart';
 import '../theme/app_theme.dart';
 import '../widgets/waveguard_logo.dart';
 import 'sos_screen.dart';
@@ -8,21 +9,38 @@ import 'sos_screen.dart';
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({
     super.key,
+    required this.languageCode,
+    required this.onLanguageChanged,
     required this.onViewSigns,
     required this.onOpenMap,
     required this.onOpenChecklist,
     required this.onOpenGuide,
   });
 
+  final String languageCode;
+  final ValueChanged<String> onLanguageChanged;
   final VoidCallback onViewSigns;
   final VoidCallback onOpenMap;
   final VoidCallback onOpenChecklist;
   final VoidCallback onOpenGuide;
 
+  void _openLanguagePicker(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => LanguageSelectorSheet(
+        selectedCode: languageCode,
+        onSelected: (lang) => onLanguageChanged(lang.code),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final strings = AppStrings.of(languageCode);
 
     return SafeArea(
       child: ListView(
@@ -62,11 +80,11 @@ class DashboardScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 12),
-                    const Expanded(
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                          const Text(
                             'Waveguard',
                             style: TextStyle(
                               color: AppTheme.surfaceWhite,
@@ -76,13 +94,21 @@ class DashboardScreen extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            'Tsunami Safety Dashboard',
-                            style: TextStyle(
+                            strings.get('subtitle'),
+                            style: const TextStyle(
                               color: Color(0xFFE0F7FA),
                               fontSize: 13,
                             ),
                           ),
                         ],
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => _openLanguagePicker(context),
+                      tooltip: strings.get('select_language'),
+                      icon: const Icon(
+                        Icons.translate_rounded,
+                        color: AppTheme.surfaceWhite,
                       ),
                     ),
                     InkWell(
@@ -140,16 +166,15 @@ class DashboardScreen extends StatelessWidget {
                       color: AppTheme.surfaceWhite.withValues(alpha: 0.2),
                     ),
                   ),
-                  child: const Row(
+                  child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.shield_outlined, color: AppTheme.turquoise),
-                      SizedBox(width: 10),
+                      const Icon(Icons.shield_outlined, color: AppTheme.turquoise),
+                      const SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          'Golden Rule: If you feel a strong or long earthquake near '
-                          'the coast, move to high ground immediately.',
-                          style: TextStyle(
+                          strings.get('golden_rule'),
+                          style: const TextStyle(
                             color: AppTheme.surfaceWhite,
                             fontSize: 14,
                             height: 1.4,
@@ -164,7 +189,7 @@ class DashboardScreen extends StatelessWidget {
           ),
           const SizedBox(height: 22),
           Text(
-            'Critical Safety Targets',
+            strings.get('critical_targets'),
             style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
@@ -200,7 +225,7 @@ class DashboardScreen extends StatelessWidget {
           ),
           const SizedBox(height: 22),
           Text(
-            'Explore & Navigate',
+            strings.get('explore_navigate'),
             style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
@@ -244,7 +269,7 @@ class DashboardScreen extends StatelessWidget {
           ),
           const SizedBox(height: 22),
           Text(
-            'Important Safety Information',
+            strings.get('important_info'),
             style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
@@ -393,7 +418,7 @@ class DashboardScreen extends StatelessWidget {
           ),
           const SizedBox(height: 22),
           Text(
-            'Emergency Contacts',
+            strings.get('emergency_contacts'),
             style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),

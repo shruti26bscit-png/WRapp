@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'core/app_language.dart';
 import 'screens/checklist_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/evacuation_map_screen.dart';
@@ -19,11 +20,17 @@ class _WaveguardAppState extends State<WaveguardApp> {
   final ThemeMode _themeMode = ThemeMode.system;
   bool _showSplash = true;
   int _selectedIndex = 0;
+  String _languageCode = 'en';
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppStrings.of(_languageCode);
+    final language = AppLanguages.byCode(_languageCode);
+
     final destinations = <Widget>[
       DashboardScreen(
+        languageCode: _languageCode,
+        onLanguageChanged: (code) => setState(() => _languageCode = code),
         onViewSigns: () => setState(() => _selectedIndex = 1),
         onOpenMap: () => setState(() => _selectedIndex = 2),
         onOpenChecklist: () => setState(() => _selectedIndex = 3),
@@ -35,39 +42,42 @@ class _WaveguardAppState extends State<WaveguardApp> {
       const SafetyGuideScreen(),
     ];
 
-    final mainShell = Scaffold(
+    final mainShell = Directionality(
       key: const ValueKey('main_shell'),
-      body: IndexedStack(index: _selectedIndex, children: destinations),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _selectedIndex,
-        onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.shield_outlined),
-            selectedIcon: Icon(Icons.shield),
-            label: 'Home',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.warning_amber_outlined),
-            selectedIcon: Icon(Icons.warning_amber),
-            label: 'Alerts',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.map_outlined),
-            selectedIcon: Icon(Icons.map),
-            label: 'Map',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.checklist_outlined),
-            selectedIcon: Icon(Icons.checklist),
-            label: 'Checklist',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.menu_book_outlined),
-            selectedIcon: Icon(Icons.menu_book),
-            label: 'Guide',
-          ),
-        ],
+      textDirection: language.isRtl ? TextDirection.rtl : TextDirection.ltr,
+      child: Scaffold(
+        body: IndexedStack(index: _selectedIndex, children: destinations),
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: _selectedIndex,
+          onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+          destinations: [
+            NavigationDestination(
+              icon: const Icon(Icons.shield_outlined),
+              selectedIcon: const Icon(Icons.shield),
+              label: strings.get('nav_home'),
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.warning_amber_outlined),
+              selectedIcon: const Icon(Icons.warning_amber),
+              label: strings.get('nav_alerts'),
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.map_outlined),
+              selectedIcon: const Icon(Icons.map),
+              label: strings.get('nav_map'),
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.checklist_outlined),
+              selectedIcon: const Icon(Icons.checklist),
+              label: strings.get('nav_checklist'),
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.menu_book_outlined),
+              selectedIcon: const Icon(Icons.menu_book),
+              label: strings.get('nav_guide'),
+            ),
+          ],
+        ),
       ),
     );
 
