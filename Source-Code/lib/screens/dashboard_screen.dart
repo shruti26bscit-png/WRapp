@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import '../widgets/waveguard_logo.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({
@@ -73,15 +74,14 @@ class DashboardScreen extends StatelessWidget {
                 Row(
                   children: [
                     Container(
-                      padding: const EdgeInsets.all(10),
+                      padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(
-                        color: AppTheme.surfaceWhite.withValues(alpha: 0.18),
+                        color: AppTheme.surfaceWhite.withValues(alpha: 0.16),
                         borderRadius: BorderRadius.circular(14),
                       ),
-                      child: const Icon(
-                        Icons.waves,
-                        color: AppTheme.surfaceWhite,
-                        size: 28,
+                      child: const WaveguardLogo(
+                        size: 38,
+                        showBadgeBackground: false,
                       ),
                     ),
                     const SizedBox(width: 12),

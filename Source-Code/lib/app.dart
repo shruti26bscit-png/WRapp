@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'screens/checklist_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/guide_screen.dart';
+import 'screens/splash_screen.dart';
 import 'screens/warning_signs_screen.dart';
 import 'theme/app_theme.dart';
 
@@ -15,6 +16,7 @@ class WaveguardApp extends StatefulWidget {
 
 class _WaveguardAppState extends State<WaveguardApp> {
   final ThemeMode _themeMode = ThemeMode.system;
+  bool _showSplash = true;
   int _selectedIndex = 0;
 
   @override
@@ -30,40 +32,51 @@ class _WaveguardAppState extends State<WaveguardApp> {
       const SafetyGuideScreen(),
     ];
 
+    final mainShell = Scaffold(
+      key: const ValueKey('main_shell'),
+      body: IndexedStack(index: _selectedIndex, children: destinations),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _selectedIndex,
+        onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.shield_outlined),
+            selectedIcon: Icon(Icons.shield),
+            label: 'Home',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.warning_amber_outlined),
+            selectedIcon: Icon(Icons.warning_amber),
+            label: 'Signs',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.checklist_outlined),
+            selectedIcon: Icon(Icons.checklist),
+            label: 'Checklist',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.menu_book_outlined),
+            selectedIcon: Icon(Icons.menu_book),
+            label: 'Guide',
+          ),
+        ],
+      ),
+    );
+
     return MaterialApp(
       title: 'Waveguard',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
-      home: Scaffold(
-        body: IndexedStack(index: _selectedIndex, children: destinations),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _selectedIndex,
-          onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Icons.shield_outlined),
-              selectedIcon: Icon(Icons.shield),
-              label: 'Home',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.warning_amber_outlined),
-              selectedIcon: Icon(Icons.warning_amber),
-              label: 'Signs',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.checklist_outlined),
-              selectedIcon: Icon(Icons.checklist),
-              label: 'Checklist',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.menu_book_outlined),
-              selectedIcon: Icon(Icons.menu_book),
-              label: 'Guide',
-            ),
-          ],
-        ),
+      home: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 450),
+        child: _showSplash
+            ? SplashScreen(
+                key: const ValueKey('splash'),
+                onFinished: () => setState(() => _showSplash = false),
+              )
+            : mainShell,
       ),
     );
   }
