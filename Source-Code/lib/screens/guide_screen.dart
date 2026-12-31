@@ -131,15 +131,25 @@ class SafetyGuideScreen extends StatelessWidget {
           const SizedBox(height: 12),
           const _GuideSection(
             title: 'Before a Tsunami',
+            subtitle: 'Prepare early while conditions are calm.',
+            icon: Icons.event_available_rounded,
+            accent: AppTheme.oceanBlue,
             steps: [
-              'Know your local evacuation routes and nearest high ground.',
-              'Prepare a grab-and-go emergency kit for every family member.',
-              'Practice your evacuation drill with family members.',
+              'Learn whether your home, school, or workplace is in a tsunami hazard zone.',
+              'Identify at least two evacuation routes to high ground (30m+ / 100 ft or 2 miles inland).',
+              'Build a grab-and-go emergency kit with water, food, flashlight, radio, and medicines.',
+              'Sign up for local SMS, siren, and weather agency tsunami warning alerts.',
+              'Agree on a family communication plan and an out-of-area meeting point.',
+              'Store copies of important documents and IDs in a waterproof bag.',
+              'Practice walking your evacuation route with family members at least once a year.',
             ],
           ),
           const SizedBox(height: 12),
           const _GuideSection(
             title: 'During a Tsunami',
+            subtitle: 'Act immediately without waiting.',
+            icon: Icons.warning_amber_rounded,
+            accent: AppTheme.navyBlue,
             steps: [
               'Drop, cover, and hold on during the earthquake.',
               'As soon as shaking stops, walk or run quickly to high ground.',
@@ -149,6 +159,9 @@ class SafetyGuideScreen extends StatelessWidget {
           const SizedBox(height: 12),
           const _GuideSection(
             title: 'After a Tsunami',
+            subtitle: 'Wait for official clearance.',
+            icon: Icons.health_and_safety_rounded,
+            accent: AppTheme.turquoise,
             steps: [
               'Stay away from flooded areas and downed power lines.',
               'Wait for official clearance before returning home.',
@@ -162,9 +175,18 @@ class SafetyGuideScreen extends StatelessWidget {
 }
 
 class _GuideSection extends StatelessWidget {
-  const _GuideSection({required this.title, required this.steps});
+  const _GuideSection({
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.accent,
+    required this.steps,
+  });
 
   final String title;
+  final String subtitle;
+  final IconData icon;
+  final Color accent;
   final List<String> steps;
 
   @override
@@ -177,18 +199,44 @@ class _GuideSection extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              title,
-              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+            Row(
+              children: [
+                CircleAvatar(
+                  radius: 18,
+                  backgroundColor: accent.withValues(alpha: 0.14),
+                  child: Icon(icon, color: accent, size: 20),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        subtitle,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             for (final step in steps)
               Padding(
-                padding: const EdgeInsets.only(bottom: 6),
+                padding: const EdgeInsets.only(bottom: 8),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('• '),
+                    Icon(Icons.check_circle_outline, size: 18, color: accent),
+                    const SizedBox(width: 8),
                     Expanded(child: Text(step)),
                   ],
                 ),
