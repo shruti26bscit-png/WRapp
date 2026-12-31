@@ -69,6 +69,36 @@ class WarningSignsScreen extends StatelessWidget {
     ),
   ];
 
+  static const _updates = <({
+    String source,
+    String time,
+    String headline,
+    String detail,
+    Color accent,
+  })>[
+    (
+      source: 'INCOIS',
+      time: 'Sample • Coastal Status',
+      headline: 'Normal Sea-Level Monitoring Active',
+      detail: 'Indian Ocean tsunami buoys are monitored 24/7. No active tsunami threat in this offline bulletin.',
+      accent: AppTheme.turquoise,
+    ),
+    (
+      source: 'NDMA',
+      time: 'Sample • Readiness Advisory',
+      headline: 'Keep Evacuation Routes Clear',
+      detail: 'Coastal residents should review their nearest high-ground shelter and keep go-bags packed.',
+      accent: AppTheme.oceanBlue,
+    ),
+    (
+      source: 'Coast Guard',
+      time: 'Sample • Marine Guidance',
+      headline: 'Fishermen & Vessels Safety Reminder',
+      detail: 'Monitor VHF radio alerts and avoid returning to shallow harbors during any active warning.',
+      accent: AppTheme.navyBlue,
+    ),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -190,6 +220,85 @@ class WarningSignsScreen extends StatelessWidget {
                       'Action: ${alert.action}',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+          ],
+          const SizedBox(height: 12),
+          Text(
+            'Verified Disaster Management Updates',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Offline sample bulletins formatted for official agencies.',
+            style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+          const SizedBox(height: 12),
+          for (final update in _updates) ...[
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: update.accent.withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.verified_rounded,
+                                size: 13,
+                                color: update.accent,
+                              ),
+                              const SizedBox(width: 4),
+                              Text(
+                                update.source,
+                                style: TextStyle(
+                                  color: update.accent,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Spacer(),
+                        Text(
+                          update.time,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      update.headline,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      update.detail,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                        height: 1.4,
                       ),
                     ),
                   ],
