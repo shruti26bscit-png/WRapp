@@ -1,41 +1,151 @@
 import 'package:material_ui/material_ui.dart';
 
 class DashboardScreen extends StatelessWidget {
-  const DashboardScreen({super.key, required this.onCalculate});
+  const DashboardScreen({
+    super.key,
+    required this.onViewSigns,
+    required this.onOpenChecklist,
+  });
 
-  final VoidCallback onCalculate;
+  final VoidCallback onViewSigns;
+  final VoidCallback onOpenChecklist;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
     return SafeArea(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
+        padding: const EdgeInsets.all(20),
         children: [
-          Text('RainWater', style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
-          const SizedBox(height: 4),
-          Text('Collection planner', style: Theme.of(context).textTheme.titleMedium?.copyWith(color: colors.onSurfaceVariant)),
-          const SizedBox(height: 24),
-          Container(
-            padding: const EdgeInsets.all(22),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(colors: [colors.primary, colors.tertiary]),
-              borderRadius: BorderRadius.circular(24),
+          Row(
+            children: [
+              CircleAvatar(
+                radius: 24,
+                backgroundColor: scheme.primaryContainer,
+                child: Icon(Icons.waves, color: scheme.onPrimaryContainer, size: 28),
+              ),
+              const SizedBox(width: 12),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Waveguard',
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  Text(
+                    'Tsunami Safety Awareness',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          Card(
+            color: scheme.primaryContainer,
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.info_outline, color: scheme.onPrimaryContainer),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Golden Rule',
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: scheme.onPrimaryContainer,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    'If you feel a strong or long earthquake near the coast, '
+                    'move to high ground immediately. Do not wait for an official alert.',
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      color: scheme.onPrimaryContainer,
+                    ),
+                  ),
+                ],
+              ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text('READY TO PLAN?', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.w700)),
-                const SizedBox(height: 8),
-                const Text('Estimate your rainwater potential', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800)),
-                const SizedBox(height: 18),
-                FilledButton.icon(
-                  onPressed: onCalculate,
-                  style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: colors.primary),
-                  icon: const Icon(Icons.calculate),
-                  label: const Text('Start calculation'),
+          ),
+          const SizedBox(height: 20),
+          Text(
+            'Quick Actions',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: onViewSigns,
+                  icon: const Icon(Icons.warning_amber),
+                  label: const Text('Warning Signs'),
                 ),
-              ],
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: FilledButton.tonalIcon(
+                  onPressed: onOpenChecklist,
+                  icon: const Icon(Icons.checklist),
+                  label: const Text('Go-Bag List'),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Safe Elevation Target',
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  const Text(
+                    'Aim for at least 30 meters (100 feet) above sea level '
+                    'or move 2 miles (3 km) inland.',
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Remember',
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  const Text(
+                    'A tsunami is a series of waves. Stay on high ground until '
+                    'local authorities announce that it is safe to return.',
+                  ),
+                ],
+              ),
             ),
           ),
         ],
