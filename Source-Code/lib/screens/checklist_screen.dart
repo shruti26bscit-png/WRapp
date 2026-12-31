@@ -46,6 +46,50 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
     (name: 'Documents & Comms', icon: Icons.badge_rounded, accent: AppTheme.navyBlue),
   ];
 
+  static const _essentialKit = <({
+    IconData icon,
+    String title,
+    String detail,
+    Color accent,
+  })>[
+    (
+      icon: Icons.local_drink_rounded,
+      title: 'Water',
+      detail: '4L per person / day',
+      accent: AppTheme.oceanBlue,
+    ),
+    (
+      icon: Icons.restaurant_rounded,
+      title: 'Dry Food',
+      detail: '3-day non-perishable',
+      accent: AppTheme.turquoise,
+    ),
+    (
+      icon: Icons.flashlight_on_rounded,
+      title: 'Flashlight',
+      detail: 'With spare batteries',
+      accent: AppTheme.navyBlue,
+    ),
+    (
+      icon: Icons.medical_services_rounded,
+      title: 'First-Aid',
+      detail: 'Bandages & meds',
+      accent: AppTheme.oceanBlue,
+    ),
+    (
+      icon: Icons.radio_rounded,
+      title: 'Radio',
+      detail: 'Battery / hand-crank',
+      accent: AppTheme.turquoise,
+    ),
+    (
+      icon: Icons.description_rounded,
+      title: 'Documents',
+      detail: 'Waterproof pouch',
+      accent: AppTheme.navyBlue,
+    ),
+  ];
+
   void _resetAll() {
     setState(() {
       for (final item in _items) {
@@ -155,7 +199,56 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
               ],
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 22),
+          Text(
+            'Essential Emergency Kit Items',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 10),
+          GridView.count(
+            crossAxisCount: 3,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            mainAxisSpacing: 10,
+            crossAxisSpacing: 10,
+            childAspectRatio: 0.92,
+            children: [
+              for (final kit in _essentialKit)
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        CircleAvatar(
+                          radius: 18,
+                          backgroundColor: kit.accent.withValues(alpha: 0.14),
+                          child: Icon(kit.icon, size: 19, color: kit.accent),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          kit.title,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          kit.detail,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                            fontSize: 10.5,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 22),
           for (final category in _categories) ...[
             Row(
               children: [
