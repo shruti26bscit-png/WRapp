@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../services/voice_assistant_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/voice_assistant_bar.dart';
+import 'education_media_screen.dart';
 import 'quiz_screen.dart';
 
 class SafetyGuideScreen extends StatefulWidget {
@@ -106,6 +107,34 @@ class _SafetyGuideScreenState extends State<SafetyGuideScreen> {
                 ),
               ),
               subtitle: const Text('Test your safety knowledge (6 questions)'),
+              trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: ListTile(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const EducationMediaScreen(),
+                  ),
+                );
+              },
+              leading: CircleAvatar(
+                backgroundColor: AppTheme.oceanBlue.withValues(alpha: 0.14),
+                child: const Icon(
+                  Icons.play_circle_outline_rounded,
+                  color: AppTheme.oceanBlue,
+                ),
+              ),
+              title: Text(
+                'Videos & Illustrations',
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              subtitle: const Text('Visual tsunami diagrams & video lessons'),
               trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
             ),
           ),
