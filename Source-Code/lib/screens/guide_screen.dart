@@ -1,11 +1,45 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/app_theme.dart';
+
 class SafetyGuideScreen extends StatelessWidget {
   const SafetyGuideScreen({super.key});
+
+  static const _causes = <({IconData icon, String title, String detail, Color accent})>[
+    (
+      icon: Icons.vibration_rounded,
+      title: 'Undersea Earthquakes',
+      detail: 'The most common cause. When tectonic plates shift suddenly beneath '
+          'the ocean floor, they push up a massive column of water.',
+      accent: AppTheme.oceanBlue,
+    ),
+    (
+      icon: Icons.volcano_rounded,
+      title: 'Volcanic Eruptions',
+      detail: 'Explosive underwater eruptions or collapsing volcanic islands can '
+          'rapidly displace huge volumes of seawater.',
+      accent: AppTheme.navyBlue,
+    ),
+    (
+      icon: Icons.landslide_rounded,
+      title: 'Underwater Landslides',
+      detail: 'Large slides of rock, ice, or sediment into or beneath the ocean '
+          'generate powerful local tsunami waves.',
+      accent: AppTheme.turquoise,
+    ),
+    (
+      icon: Icons.blur_circular_rounded,
+      title: 'Meteorite Impacts',
+      detail: 'Though rare, a large asteroid or meteorite striking the ocean can '
+          'trigger extreme waves across entire ocean basins.',
+      accent: AppTheme.oceanBlue,
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
 
     return SafeArea(
       child: ListView(
@@ -15,28 +49,107 @@ class SafetyGuideScreen extends StatelessWidget {
             'Safety Guide',
             style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
           ),
+          const SizedBox(height: 6),
+          Text(
+            'Understand tsunamis, their causes, and how to stay safe.',
+            style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+          ),
           const SizedBox(height: 16),
-          _GuideSection(
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [AppTheme.navyBlue, AppTheme.oceanBlue],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(22),
+            ),
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(Icons.waves_rounded, color: AppTheme.turquoise, size: 26),
+                    SizedBox(width: 10),
+                    Text(
+                      'What Is a Tsunami?',
+                      style: TextStyle(
+                        color: AppTheme.surfaceWhite,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 10),
+                Text(
+                  'A tsunami is a series of extremely long ocean waves caused by '
+                  'a sudden, large displacement of water. In deep water they travel '
+                  'as fast as a jet plane, and as they reach shallow coastal areas '
+                  'they slow down and rise dramatically into destructive walls of water.',
+                  style: TextStyle(
+                    color: Color(0xFFE6F4FA),
+                    fontSize: 14,
+                    height: 1.45,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 22),
+          Text(
+            'Main Causes of Tsunamis',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 12),
+          for (final cause in _causes) ...[
+            Card(
+              child: ListTile(
+                contentPadding: const EdgeInsets.all(16),
+                leading: CircleAvatar(
+                  backgroundColor: cause.accent.withValues(alpha: 0.14),
+                  child: Icon(cause.icon, color: cause.accent),
+                ),
+                title: Text(
+                  cause.title,
+                  style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
+                ),
+                subtitle: Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(cause.detail),
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+          ],
+          const SizedBox(height: 12),
+          Text(
+            'Action Plan',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 12),
+          const _GuideSection(
             title: 'Before a Tsunami',
-            steps: const [
+            steps: [
               'Know your local evacuation routes and nearest high ground.',
               'Prepare a grab-and-go emergency kit for every family member.',
               'Practice your evacuation drill with family members.',
             ],
           ),
           const SizedBox(height: 12),
-          _GuideSection(
+          const _GuideSection(
             title: 'During a Tsunami',
-            steps: const [
+            steps: [
               'Drop, cover, and hold on during the earthquake.',
               'As soon as shaking stops, walk or run quickly to high ground.',
               'Avoid bridges, beaches, and rivers leading to the ocean.',
             ],
           ),
           const SizedBox(height: 12),
-          _GuideSection(
+          const _GuideSection(
             title: 'After a Tsunami',
-            steps: const [
+            steps: [
               'Stay away from flooded areas and downed power lines.',
               'Wait for official clearance before returning home.',
               'Check for injuries and help neighbors if it is safe to do so.',
