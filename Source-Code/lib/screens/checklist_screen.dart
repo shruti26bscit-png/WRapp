@@ -22,6 +22,31 @@ class ChecklistScreen extends StatefulWidget {
 }
 
 class _ChecklistScreenState extends State<ChecklistScreen> {
+  final TextEditingController _meetingPointController = TextEditingController();
+  final TextEditingController _routeController = TextEditingController();
+  final TextEditingController _contactNameController = TextEditingController();
+  final TextEditingController _contactPhoneController = TextEditingController();
+  bool _planSaved = false;
+
+  @override
+  void dispose() {
+    _meetingPointController.dispose();
+    _routeController.dispose();
+    _contactNameController.dispose();
+    _contactPhoneController.dispose();
+    super.dispose();
+  }
+
+  void _saveFamilyPlan() {
+    setState(() => _planSaved = true);
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Family emergency plan saved on this session.'),
+        duration: Duration(seconds: 2),
+      ),
+    );
+  }
+
   final List<_ChecklistItem> _items = [
     _ChecklistItem(category: 'Water & Food', label: 'Drinking water (3-day supply)'),
     _ChecklistItem(category: 'Water & Food', label: 'Non-perishable ready-to-eat food'),
@@ -295,6 +320,106 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
             ),
             const SizedBox(height: 16),
           ],
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              CircleAvatar(
+                radius: 15,
+                backgroundColor: AppTheme.oceanBlue.withValues(alpha: 0.14),
+                child: const Icon(
+                  Icons.family_restroom_rounded,
+                  size: 17,
+                  color: AppTheme.oceanBlue,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                'Family Emergency Plan',
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Keep key meetup and contact details ready for your household.',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  TextField(
+                    controller: _meetingPointController,
+                    decoration: const InputDecoration(
+                      labelText: 'Safe Meeting Point',
+                      hintText: 'e.g., Coastal Ridge Shelter',
+                      prefixIcon: Icon(Icons.location_on_outlined),
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: _routeController,
+                    decoration: const InputDecoration(
+                      labelText: 'Primary Evacuation Route',
+                      hintText: 'e.g., Route A uphill via Main Street',
+                      prefixIcon: Icon(Icons.alt_route_rounded),
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: _contactNameController,
+                    decoration: const InputDecoration(
+                      labelText: 'Out-of-Area Family Contact',
+                      hintText: 'e.g., Aunt Priya',
+                      prefixIcon: Icon(Icons.person_outline_rounded),
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: _contactPhoneController,
+                    keyboardType: TextInputType.phone,
+                    decoration: const InputDecoration(
+                      labelText: 'Contact Phone Number',
+                      hintText: 'e.g., +91 98765 43210',
+                      prefixIcon: Icon(Icons.phone_outlined),
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: _saveFamilyPlan,
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppTheme.oceanBlue,
+                        foregroundColor: AppTheme.surfaceWhite,
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                      ),
+                      icon: Icon(
+                        _planSaved
+                            ? Icons.check_circle_rounded
+                            : Icons.save_rounded,
+                      ),
+                      label: Text(
+                        _planSaved ? 'Plan Updated' : 'Save Family Plan',
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
         ],
       ),
     );
