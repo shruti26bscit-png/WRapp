@@ -418,6 +418,86 @@ class DashboardScreen extends StatelessWidget {
           ),
           const SizedBox(height: 22),
           Text(
+            'Offline Safety Information',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 18,
+                        backgroundColor: AppTheme.turquoise.withValues(alpha: 0.18),
+                        child: const Icon(
+                          Icons.offline_pin_rounded,
+                          color: AppTheme.oceanBlue,
+                          size: 21,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      const Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Available Without Internet',
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 15,
+                              ),
+                            ),
+                            Text(
+                              'Stored on your device for network outages.',
+                              style: TextStyle(fontSize: 12.5),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 9,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppTheme.turquoise.withValues(alpha: 0.2),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: const Text(
+                          'OFFLINE',
+                          style: TextStyle(
+                            color: AppTheme.navyBlue,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 0.6,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  const _CompactSafetyStep(
+                    text: 'Tsunami causes, before/during/after guides, and evacuation steps.',
+                  ),
+                  const _CompactSafetyStep(
+                    text: 'Official alert levels and natural warning signs reference.',
+                  ),
+                  const _CompactSafetyStep(
+                    text: 'Offline coastal evacuation map with verified safe locations.',
+                  ),
+                  const _CompactSafetyStep(
+                    text: 'Emergency go-bag checklist, SOS message template, and helpline numbers.',
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 22),
+          Text(
             strings.get('emergency_contacts'),
             style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
