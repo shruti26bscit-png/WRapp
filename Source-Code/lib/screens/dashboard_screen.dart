@@ -332,6 +332,66 @@ class DashboardScreen extends StatelessWidget {
           ),
           const SizedBox(height: 22),
           Text(
+            'After a Tsunami: Stay Safe',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 18,
+                        backgroundColor: AppTheme.turquoise.withValues(alpha: 0.16),
+                        child: const Icon(
+                          Icons.health_and_safety_rounded,
+                          color: AppTheme.oceanBlue,
+                          size: 20,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          'Post-Tsunami Safety Steps',
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  const _CompactSafetyStep(
+                    text: 'Wait for official clearance before returning to coastal areas.',
+                  ),
+                  const _CompactSafetyStep(
+                    text: 'Stay clear of floodwater, sharp debris, and downed power lines.',
+                  ),
+                  const _CompactSafetyStep(
+                    text: 'Avoid entering damaged buildings and watch for aftershocks.',
+                  ),
+                  const _CompactSafetyStep(
+                    text: 'Use text messages to check on family and purify drinking water.',
+                  ),
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton.icon(
+                      onPressed: onOpenGuide,
+                      icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+                      label: const Text('View full guide'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 22),
+          Text(
             'Emergency Contacts',
             style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
