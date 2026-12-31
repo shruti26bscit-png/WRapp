@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'screens/checklist_screen.dart';
 import 'screens/dashboard_screen.dart';
+import 'screens/evacuation_map_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/splash_screen.dart';
 import 'screens/warning_signs_screen.dart';
@@ -24,10 +25,12 @@ class _WaveguardAppState extends State<WaveguardApp> {
     final destinations = <Widget>[
       DashboardScreen(
         onViewSigns: () => setState(() => _selectedIndex = 1),
-        onOpenChecklist: () => setState(() => _selectedIndex = 2),
-        onOpenGuide: () => setState(() => _selectedIndex = 3),
+        onOpenMap: () => setState(() => _selectedIndex = 2),
+        onOpenChecklist: () => setState(() => _selectedIndex = 3),
+        onOpenGuide: () => setState(() => _selectedIndex = 4),
       ),
       const WarningSignsScreen(),
+      const EvacuationMapScreen(),
       const ChecklistScreen(),
       const SafetyGuideScreen(),
     ];
@@ -47,7 +50,12 @@ class _WaveguardAppState extends State<WaveguardApp> {
           NavigationDestination(
             icon: Icon(Icons.warning_amber_outlined),
             selectedIcon: Icon(Icons.warning_amber),
-            label: 'Signs',
+            label: 'Alerts',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.map_outlined),
+            selectedIcon: Icon(Icons.map),
+            label: 'Map',
           ),
           NavigationDestination(
             icon: Icon(Icons.checklist_outlined),

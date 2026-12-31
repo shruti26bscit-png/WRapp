@@ -7,40 +7,15 @@ class DashboardScreen extends StatelessWidget {
   const DashboardScreen({
     super.key,
     required this.onViewSigns,
+    required this.onOpenMap,
     required this.onOpenChecklist,
     required this.onOpenGuide,
   });
 
   final VoidCallback onViewSigns;
+  final VoidCallback onOpenMap;
   final VoidCallback onOpenChecklist;
   final VoidCallback onOpenGuide;
-
-  void _showSafeZoneSheet(BuildContext context) {
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      builder: (context) => const Padding(
-        padding: EdgeInsets.fromLTRB(24, 8, 24, 32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Safe Elevation Rule',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            ),
-            SizedBox(height: 12),
-            Text(
-              '• Move to at least 30 meters (100 feet) above sea level.\n'
-              '• Or travel at least 2 miles (3 km) inland.\n'
-              '• Do not return until authorities give the all-clear.',
-              style: TextStyle(fontSize: 15, height: 1.5),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -233,11 +208,11 @@ class DashboardScreen extends StatelessWidget {
                 onTap: onOpenGuide,
               ),
               _NavCard(
-                icon: Icons.terrain_rounded,
-                title: 'Safe Zone',
-                subtitle: 'Elevation target',
+                icon: Icons.map_rounded,
+                title: 'Evac Map',
+                subtitle: 'Verified safe routes',
                 accent: AppTheme.oceanBlue,
-                onTap: () => _showSafeZoneSheet(context),
+                onTap: onOpenMap,
               ),
             ],
           ),
