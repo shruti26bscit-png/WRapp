@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../services/voice_assistant_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/voice_assistant_bar.dart';
+import 'quiz_screen.dart';
 
 class SafetyGuideScreen extends StatefulWidget {
   const SafetyGuideScreen({super.key});
@@ -84,6 +85,29 @@ class _SafetyGuideScreenState extends State<SafetyGuideScreen> {
             service: _voiceService,
             script: _voiceScript,
             title: 'Voice Safety Assistant',
+          ),
+          const SizedBox(height: 12),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: ListTile(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const QuizScreen()),
+                );
+              },
+              leading: CircleAvatar(
+                backgroundColor: AppTheme.turquoise.withValues(alpha: 0.2),
+                child: const Icon(Icons.quiz_rounded, color: AppTheme.oceanBlue),
+              ),
+              title: Text(
+                'Tsunami Awareness Quiz',
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              subtitle: const Text('Test your safety knowledge (6 questions)'),
+              trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+            ),
           ),
           const SizedBox(height: 16),
           Container(
