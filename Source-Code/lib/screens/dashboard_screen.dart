@@ -99,7 +99,7 @@ class DashboardScreen extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            'Tsunami Safety Awareness',
+                            'Tsunami Safety Dashboard',
                             style: TextStyle(
                               color: Color(0xFFE0F7FA),
                               fontSize: 13,
@@ -163,6 +163,42 @@ class DashboardScreen extends StatelessWidget {
           ),
           const SizedBox(height: 22),
           Text(
+            'Critical Safety Targets',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 12),
+          const Row(
+            children: [
+              Expanded(
+                child: _MetricTile(
+                  value: '30m+',
+                  label: 'High Ground',
+                  icon: Icons.terrain_rounded,
+                  accent: AppTheme.oceanBlue,
+                ),
+              ),
+              SizedBox(width: 10),
+              Expanded(
+                child: _MetricTile(
+                  value: '2 mi',
+                  label: 'Inland Safe',
+                  icon: Icons.directions_run_rounded,
+                  accent: AppTheme.turquoise,
+                ),
+              ),
+              SizedBox(width: 10),
+              Expanded(
+                child: _MetricTile(
+                  value: '20s+',
+                  label: 'Quake Alert',
+                  icon: Icons.vibration_rounded,
+                  accent: AppTheme.navyBlue,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 22),
+          Text(
             'Explore & Navigate',
             style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
@@ -206,28 +242,203 @@ class DashboardScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 22),
+          Text(
+            'Important Safety Information',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 12),
+          _SafetyInfoCard(
+            icon: Icons.waves_rounded,
+            accent: AppTheme.oceanBlue,
+            title: 'Never Watch the Ocean',
+            body: 'If the sea suddenly pulls back exposing the floor, '
+                'do not go down to look or take photos. Run inland immediately.',
+          ),
+          const SizedBox(height: 10),
+          _SafetyInfoCard(
+            icon: Icons.repeat_rounded,
+            accent: AppTheme.turquoise,
+            title: 'Multiple Waves Arrive',
+            body: 'A tsunami is a series of waves that can last for hours. '
+                'Stay on high ground until officials announce the all-clear.',
+          ),
+          const SizedBox(height: 10),
+          _SafetyInfoCard(
+            icon: Icons.directions_walk_rounded,
+            accent: AppTheme.navyBlue,
+            title: 'Evacuate on Foot When Possible',
+            body: 'Coastal roads can quickly become blocked by traffic or debris. '
+                'Walking uphill is often the fastest path to safety.',
+          ),
+          const SizedBox(height: 22),
+          Text(
+            'Emergency Contacts',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 12),
           Card(
-            child: ListTile(
-              contentPadding: const EdgeInsets.all(16),
-              leading: CircleAvatar(
-                backgroundColor: AppTheme.turquoise.withValues(alpha: 0.2),
-                child: Icon(Icons.info_outline, color: scheme.primary),
-              ),
-              title: Text(
-                'Stay on High Ground',
-                style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
-              ),
-              subtitle: const Padding(
-                padding: EdgeInsets.only(top: 6),
-                child: Text(
-                  'A tsunami is a series of waves. Wait until local authorities '
-                  'announce that it is safe to return.',
-                ),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  _ContactRow(
+                    icon: Icons.emergency_rounded,
+                    label: 'National Emergency',
+                    number: '112',
+                    color: scheme.error,
+                  ),
+                  const Divider(height: 20),
+                  const _ContactRow(
+                    icon: Icons.support_agent_rounded,
+                    label: 'Disaster Helpline',
+                    number: '1078',
+                    color: AppTheme.oceanBlue,
+                  ),
+                  const Divider(height: 20),
+                  const _ContactRow(
+                    icon: Icons.sailing_rounded,
+                    label: 'Coast Guard',
+                    number: '1554',
+                    color: AppTheme.turquoise,
+                  ),
+                ],
               ),
             ),
           ),
         ],
       ),
+    );
+  }
+}
+
+class _MetricTile extends StatelessWidget {
+  const _MetricTile({
+    required this.value,
+    required this.label,
+    required this.icon,
+    required this.accent,
+  });
+
+  final String value;
+  final String label;
+  final IconData icon;
+  final Color accent;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
+        child: Column(
+          children: [
+            Icon(icon, color: accent, size: 22),
+            const SizedBox(height: 6),
+            Text(
+              value,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SafetyInfoCard extends StatelessWidget {
+  const _SafetyInfoCard({
+    required this.icon,
+    required this.accent,
+    required this.title,
+    required this.body,
+  });
+
+  final IconData icon;
+  final Color accent;
+  final String title;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Card(
+      child: ListTile(
+        contentPadding: const EdgeInsets.all(16),
+        leading: CircleAvatar(
+          backgroundColor: accent.withValues(alpha: 0.14),
+          child: Icon(icon, color: accent),
+        ),
+        title: Text(
+          title,
+          style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
+        ),
+        subtitle: Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Text(body),
+        ),
+      ),
+    );
+  }
+}
+
+class _ContactRow extends StatelessWidget {
+  const _ContactRow({
+    required this.icon,
+    required this.label,
+    required this.number,
+    required this.color,
+  });
+
+  final IconData icon;
+  final String label;
+  final String number;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Row(
+      children: [
+        CircleAvatar(
+          radius: 18,
+          backgroundColor: color.withValues(alpha: 0.14),
+          child: Icon(icon, color: color, size: 18),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            label,
+            style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+          ),
+        ),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          decoration: BoxDecoration(
+            color: color.withValues(alpha: 0.12),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Text(
+            number,
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: color,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
