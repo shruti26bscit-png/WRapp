@@ -272,6 +272,66 @@ class DashboardScreen extends StatelessWidget {
           ),
           const SizedBox(height: 22),
           Text(
+            'Before a Tsunami: Be Prepared',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 18,
+                        backgroundColor: AppTheme.oceanBlue.withValues(alpha: 0.14),
+                        child: const Icon(
+                          Icons.event_available_rounded,
+                          color: AppTheme.oceanBlue,
+                          size: 20,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          'Pre-Tsunami Readiness Steps',
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  const _CompactSafetyStep(
+                    text: 'Know your local evacuation routes and nearest high ground.',
+                  ),
+                  const _CompactSafetyStep(
+                    text: 'Keep an emergency go-bag with water, food, flashlight, and medicines.',
+                  ),
+                  const _CompactSafetyStep(
+                    text: 'Enable official SMS, siren, and weather tsunami alerts.',
+                  ),
+                  const _CompactSafetyStep(
+                    text: 'Practice your family evacuation drill at least once a year.',
+                  ),
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton.icon(
+                      onPressed: onOpenGuide,
+                      icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+                      label: const Text('View full guide'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 22),
+          Text(
             'Emergency Contacts',
             style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
@@ -388,6 +448,31 @@ class _SafetyInfoCard extends StatelessWidget {
           padding: const EdgeInsets.only(top: 6),
           child: Text(body),
         ),
+      ),
+    );
+  }
+}
+
+class _CompactSafetyStep extends StatelessWidget {
+  const _CompactSafetyStep({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(
+            Icons.check_circle_outline,
+            size: 18,
+            color: AppTheme.turquoise,
+          ),
+          const SizedBox(width: 8),
+          Expanded(child: Text(text)),
+        ],
       ),
     );
   }
